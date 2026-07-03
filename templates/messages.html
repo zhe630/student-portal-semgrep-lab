@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Messages | Secure Student Portal{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <h1>Messages</h1>
+    <p class="muted">You may message only users connected to one of your courses.</p>
+</section>
+
+<section class="card">
+    <h2>Send a message</h2>
+    {% if recipients %}
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="recipient_id">Recipient</label>
+        <select id="recipient_id" name="recipient_id" required>
+            <option value="">Select a recipient</option>
+            {% for recipient in recipients %}
+            <option value="{{ recipient.id }}">{{ recipient.full_name or recipient.username }} ({{ recipient.role }})</option>
+            {% endfor %}
+        </select>
+
+        <label for="body">Message</label>
+        <textarea id="body" name="body" rows="6" maxlength="2000" required></textarea>
+        <button type="submit">Send message</button>
+    </form>
+    {% else %}
+    <p>No authorised recipients are available.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Recent conversation</h2>
+    {% if messages %}
+        <div class="message-list">
+        {% for message in messages %}
+            <article class="message-item">
+                <div class="message-meta">
+                    <strong>{{ message.sender_username }}</strong>
+                    <span>to {{ message.recipient_username }}</span>
+                    <time>{{ message.sent_at }}</time>
+                </div>
+                <p>{{ message.body }}</p>
+            </article>
+        {% endfor %}
+        </div>
+    {% else %}
+    <p>No messages yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

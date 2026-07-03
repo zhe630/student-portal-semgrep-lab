@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Secure Student Portal{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <h1>Welcome, {{ g.user.username }}</h1>
+    <p class="muted">Signed in as {{ g.user.role }}.</p>
+</section>
+
+<section class="grid two-columns">
+    <article class="card metric-card">
+        <h2>Assignments</h2>
+        <p class="metric">{{ assignment_count }}</p>
+        <a href="{{ url_for('assignments') }}">Open assignments</a>
+    </article>
+    <article class="card metric-card">
+        <h2>Unread messages</h2>
+        <p class="metric">{{ unread_count }}</p>
+        <a href="{{ url_for('messages') }}">Open messages</a>
+    </article>
+</section>
+
+<section class="card">
+    <h2>Available functions</h2>
+    {% if g.user.role == 'student' %}
+    <p>Submit assignments, download your own submissions, message lecturers assigned to your courses, and update your profile.</p>
+    {% else %}
+    <p>Review submissions from your assigned courses, message enrolled students, and update your profile.</p>
+    {% endif %}
+</section>
+{% endblock %}

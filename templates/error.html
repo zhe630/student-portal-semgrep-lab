@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | Secure Student Portal{% endblock %}
+{% block content %}
+<section class="card narrow-card">
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <p><a href="{{ url_for('dashboard') if g.user else url_for('login') }}">Return to the portal</a></p>
+</section>
+{% endblock %}

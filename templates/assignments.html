@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Assignments | Secure Student Portal{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <h1>Assignments</h1>
+    <p class="muted">Access is checked on the server for every upload and download.</p>
+</section>
+
+{% if g.user.role == 'student' %}
+<section class="card">
+    <h2>Submit an assignment</h2>
+    <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="course_id">Course</label>
+        <select id="course_id" name="course_id" required>
+            <option value="">Select a course</option>
+            {% for course in courses %}
+            <option value="{{ course.id }}">{{ course.code }} — {{ course.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="assignment_file">Assignment file</label>
+        <input id="assignment_file" name="assignment_file" type="file" accept=".pdf,.doc,.docx" required>
+        <p class="help-text">PDF, DOC, or DOCX only. Maximum size: 5 MB.</p>
+
+        <button type="submit">Upload assignment</button>
+    </form>
+</section>
+{% endif %}
+
+<section class="card">
+    <h2>{% if g.user.role == 'student' %}My submissions{% else %}Course submissions{% endif %}</h2>
+    {% if assignments %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    {% if g.user.role == 'lecturer' %}<th>Student</th>{% endif %}
+                    <th>Course</th>
+                    <th>File</th>
+                    <th>Size</th>
+                    <th>Submitted</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for assignment in assignments %}
+                <tr>
+                    {% if g.user.role == 'lecturer' %}
+                    <td>{{ assignment.student_name or assignment.student_username }}</td>
+                    {% endif %}
+                    <td>{{ assignment.code }}</td>
+                    <td>{{ assignment.original_name }}</td>
+                    <td>{{ (assignment.file_size / 1024)|round(1) }} KB</td>
+                    <td>{{ assignment.submitted_at }}</td>
+                    <td><a href="{{ url_for('download_assignment', assignment_id=assignment.id) }}">Download</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No assignment submissions are available.</p>
+    {% endif %}
+</section>
+{% endblock %}

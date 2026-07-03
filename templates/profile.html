@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Profile | Secure Student Portal{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <h1>Profile</h1>
+    <p class="muted">This form updates only the currently authenticated account.</p>
+</section>
+
+<section class="card narrow-card">
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="username">Username</label>
+        <input id="username" type="text" value="{{ profile.username }}" disabled>
+
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" type="text" minlength="2" maxlength="100" value="{{ profile.full_name or '' }}" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="254" value="{{ profile.email }}" required>
+
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" maxlength="25" value="{{ profile.phone or '' }}">
+
+        <label for="current_password">Current password</label>
+        <input id="current_password" name="current_password" type="password" maxlength="256" required autocomplete="current-password">
+        <p class="help-text">Re-authentication is required before profile information is changed.</p>
+
+        <button type="submit">Update profile</button>
+    </form>
+</section>
+{% endblock %}
